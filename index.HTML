@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lubbers AI — Jouw voorraad automatisch geadverteerd</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --black: #0a0a0a; --white: #ffffff; --accent: #e8ff3b; --gray: #f4f4f4; --muted: #888; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--white); color: var(--black); line-height: 1.6; }
+    nav { padding: 24px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; }
+    .logo { font-size: 1.4rem; font-weight: 800; }
+    .logo span { color: #888; font-weight: 400; }
+    nav a { background: #0a0a0a; color: #fff; padding: 12px 28px; border-radius: 100px; text-decoration: none; font-weight: 600; }
+    .hero { padding: 100px 40px 80px; max-width: 900px; margin: 0 auto; text-align: center; }
+    .badge { display: inline-block; background: #e8ff3b; color: #000; padding: 6px 16px; border-radius: 100px; font-size: 0.85rem; font-weight: 700; margin-bottom: 32px; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 900; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 28px; }
+    h1 em { font-style: normal; background: #e8ff3b; padding: 0 6px; border-radius: 4px; }
+    .hero-sub { font-size: 1.2rem; color: #444; max-width: 620px; margin: 0 auto 48px; }
+    .cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: #0a0a0a; color: #fff; padding: 18px 40px; border-radius: 100px; text-decoration: none; font-weight: 700; font-size: 1.05rem; }
+    .btn-secondary { background: #f4f4f4; color: #000; padding: 18px 40px; border-radius: 100px; text-decoration: none; font-weight: 600; font-size: 1.05rem; }
+    .stats { background: #0a0a0a; color: #fff; padding: 32px 40px; display: flex; justify-content: center; gap: 80px; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-num { font-size: 2rem; font-weight: 900; color: #e8ff3b; display: block; }
+    .stat-label { font-size: 0.85rem; color: #aaa; }
+    .section { padding: 100px 40px; max-width: 1000px; margin: 0 auto; }
+    .section-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #888; margin-bottom: 16px; }
+    h2 { font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 900; letter-spacing: -1px; margin-bottom: 60px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
+    .step { background: #f4f4f4; border-radius: 20px; padding: 36px 32px; }
+    .step-num { font-size: 2.5rem; font-weight: 900; color: #ddd; display: block; margin-bottom: 16px; }
+    .step h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 12px; }
+    .step p { color: #555; font-size: 0.95rem; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .feature { border: 2px solid #eee; border-radius: 20px; padding: 32px; }
+    .feature-icon { font-size: 2rem; margin-bottom: 16px; }
+    .feature h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; }
+    .feature p { color: #555; font-size: 0.9rem; }
+    .pricing-section { background: #f4f4f4; padding: 100px 40px; }
+    .pricing-inner { max-width: 1000px; margin: 0 auto; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 60px; }
+    .plan { background: #fff; border-radius: 24px; padding: 40px 36px; border: 2px solid transparent; }
+    .plan.featured { background: #0a0a0a; color: #fff; border-color: #e8ff3b; }
+    .plan-name { font-size: 0.85rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #888; margin-bottom: 16px; }
+    .plan.featured .plan-name { color: #e8ff3b; }
+    .plan-price { font-size: 3rem; font-weight: 900; letter-spacing: -2px; margin-bottom: 4px; }
+    .plan-per { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+    .plan.featured .plan-per { color: #aaa; }
+    .plan-features { list-style: none; margin-bottom: 36px; }
+    .plan-features li { padding: 8px 0; font-size: 0.95rem; border-bottom: 1px solid #f0f0f0; }
+    .plan.featured .plan-features li { border-bottom-color: #333; }
+    .plan-features li::before { content: "✓  "; font-weight: 700; color: #22c55e; }
+    .plan-btn { display: block; text-align: center; padding: 16px; border-radius: 100px; font-weight: 700; text-decoration: none; background: #f4f4f4; color: #000; }
+    .plan.featured .plan-btn { background: #e8ff3b; color: #000; }
+    .cta-bottom { padding: 100px 40px; text-align: center; max-width: 700px; margin: 0 auto; }
+    .cta-bottom p { color: #555; margin-bottom: 40px; font-size: 1.05rem; }
+    footer { background: #0a0a0a; color: #888; padding: 32px 40px; text-align: center; font-size: 0.85rem; }
+    footer a { color: #aaa; text-decoration: none; }
+    @media (max-width: 600px) { nav { padding: 20px; } .hero { padding: 60px 24px; } .stats { gap: 40px; } .section { padding: 60px 24px; } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Lubbers <span>AI</span></div>
+  <a href="#prijzen">Start vandaag →</a>
+</nav>
+
+<section class="hero">
+  <div class="badge">🚗 Voor Nederlandse autodealers</div>
+  <h1>Jouw occasions <em>automatisch</em> zichtbaar op Facebook & Instagram</h1>
+  <p class="hero-sub">Lubbers AI koppelt aan jouw voorraad en genereert per auto een unieke advertentie — verrijkt met officiële RDW-data. Elke dag actueel. Volledig automatisch.</p>
+  <div class="cta-group">
+    <a href="#prijzen" class="btn-primary">Proefmaand starten — €497</a>
+    <a href="mailto:info@lubbersai.nl" class="btn-secondary">Vraag een demo aan</a>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><span class="stat-num">24u</span><span class="stat-label">Live na onboarding</span></div>
+  <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Automatisch</span></div>
+  <div class="stat"><span class="stat-num">RDW</span><span class="stat-label">Data-verrijking per auto</span></div>
+  <div class="stat"><span class="stat-num">0</span><span class="stat-label">Werk voor de dealer</span></div>
+</div>
+
+<section class="section">
+  <p class="section-label">Hoe het werkt</p>
+  <h2>Van voorraad naar advertentie in drie stappen</h2>
+  <div class="steps">
+    <div class="step"><span class="step-num">01</span><h3>Wij koppelen aan jouw voorraad</h3><p>We verbinden met jouw website of voertuigfeed. Geen technische kennis vereist van jouw kant.</p></div>
+    <div class="step"><span class="step-num">02</span><h3>AI genereert per auto een advertentie</h3><p>Elke occasion krijgt unieke advertentietekst, verrijkt met RDW-data: APK-datum, aantal eigenaren, originele nieuwprijs.</p></div>
+    <div class="step"><span class="step-num">03</span><h3>Live op Facebook & Instagram</h3><p>Advertenties worden automatisch bijgehouden. Auto verkocht? Advertentie stopt. Nieuwe auto? Direct live.</p></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <p class="section-label">Waarom Lubbers AI</p>
+  <h2>Wat jij krijgt dat geen menselijke marketeer kan</h2>
+  <div class="features-grid">
+    <div class="feature"><div class="feature-icon">🔴</div><h3>RDW-datakoppeling</h3><p>Elke advertentie vermeldt automatisch de officiële APK-datum, nieuwprijs en eigendomshistorie.</p></div>
+    <div class="feature"><div class="feature-icon">⚡</div><h3>Realtime voorraadsync</h3><p>Auto verkocht = advertentie stopt. Nieuwe auto = advertentie live. Geen verouderde advertenties.</p></div>
+    <div class="feature"><div class="feature-icon">🎯</div><h3>Hyper-lokale targeting</h3><p>We targeten mensen in jouw regio die actief zoeken naar jouw type voertuigen.</p></div>
+    <div class="feature"><div class="feature-icon">📊</div><h3>Maandelijkse rapportage</h3><p>Kosten per lead, bereik per auto, beste presterende modellen. Simpel overzicht.</p></div>
+    <div class="feature"><div class="feature-icon">💬</div><h3>WhatsApp-leadopvolging</h3><p>Geïnteresseerde kopers worden direct doorgestuurd naar jouw WhatsApp of telefoonnummer.</p></div>
+    <div class="feature"><div class="feature-icon">🔒</div><h3>Geen contract</h3><p>Opzegbaar per maand. Wij verdienen ons geld door resultaten te leveren.</p></div>
+  </div>
+</section>
+
+<section class="pricing-section" id="prijzen">
+  <div class="pricing-inner">
+    <p class="section-label">Prijzen</p>
+    <h2>Eén prijs. Alles inbegrepen.</h2>
+    <div class="pricing-grid">
+      <div class="plan">
+        <div class="plan-name">Instap</div>
+        <div class="plan-price">€497</div>
+        <div class="plan-per">per maand · tot 25 auto's</div>
+        <ul class="plan-features">
+          <li>Volledige voorraadsync</li>
+          <li>Per-auto advertenties</li>
+          <li>Facebook + Instagram Ads</li>
+          <li>RDW-datakoppeling</li>
+          <li>Maandrapportage</li>
+        </ul>
+        <a href="mailto:info@lubbersai.nl" class="plan-btn">Start proefmaand</a>
+      </div>
+      <div class="plan featured">
+        <div class="plan-name">⭐ Groei — Meest gekozen</div>
+        <div class="plan-price">€897</div>
+        <div class="plan-per">per maand · tot 75 auto's</div>
+        <ul class="plan-features">
+          <li>Alles uit Instap</li>
+          <li>WhatsApp-leadopvolging</li>
+          <li>Prioriteitsondersteuning</li>
+          <li>Wekelijkse rapportage</li>
+          <li>A/B-testen van advertenties</li>
+        </ul>
+        <a href="mailto:info@lubbersai.nl" class="plan-btn">Start proefmaand</a>
+      </div>
+      <div class="plan">
+        <div class="plan-name">Dealer+</div>
+        <div class="plan-price">€1.497</div>
+        <div class="plan-per">per maand · onbeperkt</div>
+        <ul class="plan-features">
+          <li>Alles uit Groei</li>
+          <li>Onbeperkte voorraad</li>
+          <li>Dedicated accountmanager</li>
+          <li>Custom advertentie-templates</li>
+          <li>Google Ads integratie</li>
+        </ul>
+        <a href="mailto:info@lubbersai.nl" class="plan-btn">Neem contact op</a>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:32px; color:#888; font-size:0.9rem;">Advertentiebudget altijd separaat en volledig transparant via jouw eigen account.</p>
+  </div>
+</section>
+
+<section class="cta-bottom">
+  <h2>Klaar om jouw voorraad aan het werk te zetten?</h2>
+  <p>Stuur ons een bericht en we sturen je binnen 24 uur een gratis preview van hoe jouw advertenties eruit zien.</p>
+  <a href="mailto:info@lubbersai.nl" class="btn-primary">Vraag gratis demo aan →</a>
+</section>
+
+<footer>
+  <p>Lubbers AI &nbsp;|&nbsp; KVK: [vul in] &nbsp;|&nbsp; <a href="mailto:info@lubbersai.nl">info@lubbersai.nl</a></p>
+  <p style="margin-top:8px;">© 2026 Lubbers AI. Alle rechten voorbehouden.</p>
+</footer>
+
+</body>
+</html>
